@@ -1,0 +1,59 @@
+# Garagem Digital
+
+Loja virtual de motos, carros e peças, desenvolvida como desafio técnico para
+uma aplicação full stack simples, segura e fácil de explicar.
+
+## Status
+
+O projeto está no início da **Etapa 2 — Setup**. Este README será ampliado nas
+próximas etapas com as instruções completas de execução, API, testes,
+arquitetura, segurança e deploy.
+
+## Objetivo
+
+Construir um catálogo de produtos com carrinho, pedidos, autenticação,
+histórico de transações e integração de pagamentos em ambiente sandbox.
+
+A integração com o gateway Juntos Se Faz será implementada somente depois do
+recebimento e da análise da documentação oficial do sandbox. Até lá, o projeto
+usará apenas uma interface `GatewayClient` e um fake em memória para testes.
+
+## Tecnologias planejadas
+
+- Node.js 20+, Express e TypeScript strict
+- EJS, HTML5, CSS3 e JavaScript vanilla
+- PostgreSQL, `pg` e `node-pg-migrate`
+- Firebase Authentication Emulator em desenvolvimento e testes
+- Zod, Vitest, Supertest e Pino
+- Docker Compose, GitHub Actions e OpenAPI
+
+## Etapas
+
+1. Planejamento
+2. Setup
+3. Banco, seed, produtos e catálogo
+4. Autenticação Firebase
+5. Carrinho e pedidos
+6. Integração com o gateway
+7. Webhook, idempotência e histórico
+8. Testes automatizados
+9. Revisão de segurança
+10. Documentação
+11. Deploy e checklist final
+
+## Segurança
+
+Arquivos `.env`, logs, artefatos de build e chaves de service account não devem
+ser versionados. O arquivo `.env.example` conterá somente nomes e descrições de
+variáveis; valores reais serão preenchidos localmente pelo desenvolvedor.
+
+## Uso de Inteligência Artificial
+
+Esta seção será preenchida honestamente ao final do projeto. O template deverá
+registrar:
+
+1. Quais ferramentas foram usadas;
+2. Em quais etapas foram usadas;
+3. Quais partes tiveram ajuda de IA;
+4. Qual foi a finalidade do uso;
+5. Como o código foi revisado, validado e testado.
