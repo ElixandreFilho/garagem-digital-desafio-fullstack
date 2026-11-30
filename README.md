@@ -14,8 +14,8 @@ arquitetura, segurança e deploy.
 Construir um catálogo de produtos com carrinho, pedidos, autenticação,
 histórico de transações e integração de pagamentos em ambiente sandbox.
 
-A integração com o gateway Juntos Se Faz será implementada somente depois do
-recebimento e da análise da documentação oficial do sandbox. Até lá, o projeto
+A integração com o gateway Pagsmile será implementada somente na Etapa 6,
+depois da confirmação do contrato na primeira chamada real ao sandbox. Até lá, o projeto
 usará apenas uma interface `GatewayClient` e um fake em memória para testes.
 
 ## Tecnologias planejadas
@@ -46,6 +46,20 @@ usará apenas uma interface `GatewayClient` e um fake em memória para testes.
 Arquivos `.env`, logs, artefatos de build e chaves de service account não devem
 ser versionados. O arquivo `.env.example` conterá somente nomes e descrições de
 variáveis; valores reais serão preenchidos localmente pelo desenvolvedor.
+
+## Decisões já definidas para a Etapa 6
+
+O contrato conhecido do gateway Pagsmile está em [docs/GATEWAY_CONTRACT.md](docs/GATEWAY_CONTRACT.md).
+O Pagsmile usa um ambiente de teste com Pix e envia IPNs para a `notify_url`.
+A aplicação tratará o PostgreSQL como fonte da verdade e validará os eventos
+recebidos em `POST /webhooks/pagsmile`.
+
+Os valores monetários continuarão em centavos no banco. A conversão para a
+string em reais ficará isolada no `PagsmileClient`. A migration de pagamentos
+precisará incluir `refunded` se houver CHECK ou enum de status. A tabela
+`payment_events` precisará de idempotência por `(trade_no, trade_status)`,
+preferencialmente com índice UNIQUE composto; nenhuma migration foi alterada
+ainda.
 
 ## Uso de Inteligência Artificial
 
